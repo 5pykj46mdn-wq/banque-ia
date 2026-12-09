@@ -27,6 +27,19 @@ public class Anonymiseur {
             "(?:(?:\\+216|00216)[ ]?)?(?<![\\d.,])\\b\\d{2}[ .]?\\d{3}[ .]?\\d{3}\\b(?![.,]\\d)(?!\\s?(?:TND|DT|dinar))",
             Pattern.CASE_INSENSITIVE);
 
+    /** Mots qui annoncent un secret : code PIN, mot de passe, CVV, code de verification... */
+    private static final String MOT_SECRET =
+            "(code\\s+pin|pin|mot\\s+de\\s+passe|mdp|password|cvv|cvc|cryptogramme"
+            + "|code\\s+(?:secret|confidentiel|otp|sms|de\\s+v[ée]rification|de\\s+s[ée]curit[ée]|de\\s+confirmation))\\b";
+    /** "mon code PIN est 1234", "mot de passe : Azerty12", "mdp=x" : la valeur apres le separateur est masquee. */
+    private static final Pattern SECRET_AVEC_SEPARATEUR = Pattern.compile(
+            "\\b" + MOT_SECRET + "(\\s*(?:est\\b|:|=)\\s*(?:le\\s+|bien\\s+)?)[^\\s,;]+",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** "PIN 1234", "code de verification 482913" : le nombre qui suit est masque. */
+    private static final Pattern SECRET_NUMERIQUE = Pattern.compile(
+            "\\b" + MOT_SECRET + "(\\s+)\\d{3,8}\\b",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
     /** Nom du tiers dans un libelle de virement : "VIR RECU DE SAMI TRABELSI" -> "VIR RECU DE [TIERS]". */
     private static final Pattern TIERS_VIREMENT = Pattern.compile(
             "\\b(VIR(?:EMENT)?(?:\\s+(?:RECU|EMIS))?\\s+(?:DE|A|VERS|POUR))\\s+[\\p{L}' -]+",
@@ -43,7 +56,10 @@ public class Anonymiseur {
         if (texte == null || texte.isBlank()) {
             return texte;
         }
-        String resultat = EMAIL.matcher(texte).replaceAll("[EMAIL]");
+        // Les secrets d'abord : sinon un PIN a 8 chiffres serait seulement vu comme un [NUMERO].
+        String resultat = SECRET_AVEC_SEPARATEUR.matcher(texte).replaceAll("$1$2[SECRET]");
+        resultat = SECRET_NUMERIQUE.matcher(resultat).replaceAll("$1$2[SECRET]");
+        resultat = EMAIL.matcher(resultat).replaceAll("[EMAIL]");
         resultat = TIERS_VIREMENT.matcher(resultat).replaceAll("$1 [TIERS]");
         resultat = IBAN.matcher(resultat).replaceAll("[IBAN]");
         resultat = NUMERO_LONG.matcher(resultat).replaceAll("[NUMERO]");

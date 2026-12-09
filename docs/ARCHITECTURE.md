@@ -18,7 +18,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    M[Module : categorisation, analyse, assistant] --> A[Anonymiseur<br/>noms, e-mails, IBAN, cartes, telephones]
+    M[Module : categorisation, analyse, assistant] --> A[Anonymiseur<br/>noms, e-mails, IBAN, cartes, telephones, codes PIN et mots de passe]
     A --> S[ServiceIa]
     P[CataloguePrompts<br/>resources/prompts/*.txt versionnes] --> S
     S --> L{{LlmClient<br/>interface}}
@@ -96,7 +96,7 @@ Protections :
 
 | Test | Ce qu'il vérifie |
 |---|---|
-| `AnonymiseurTest` | Noms, e-mails, IBAN, cartes, téléphones masqués ; montants conservés |
+| `AnonymiseurTest` | Noms, e-mails, IBAN, cartes, téléphones, codes PIN et mots de passe masqués ; montants et simples questions conservés |
 | `ValidateurReponseIaTest` | Catégorie inventée, confiance hors bornes, champ inconnu, texte libre refusés |
 | `GeminiClientTest` | Clé absente, quota (429), panne avec nouvelle tentative, réponse bloquée |
 | `CategorisationServiceTest` | Chaîne complète avec un faux LLM : rien de personnel n'est envoyé, repli sur les règles |

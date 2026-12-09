@@ -12,7 +12,7 @@ dans deux modules :
 | **2. Assistant bancaire** | Chatbot intégré à toutes les pages : il répond sur les soldes, les dépenses et les procédures de la banque (FAQ). |
 
 Règles du sujet respectées :
-- **Aucune donnée personnelle brute envoyée au LLM** : noms, e-mails, IBAN, numéros de carte et de téléphone sont masqués (`Anonymiseur`), et l'analyse mensuelle n'envoie que des totaux.
+- **Aucune donnée personnelle brute envoyée au LLM** : noms, e-mails, IBAN, numéros de carte et de téléphone, codes PIN et mots de passe sont masqués (`Anonymiseur`), et l'analyse mensuelle n'envoie que des totaux.
 - **Sortie validée avant affichage** : le JSON du modèle est converti en objets Java typés et vérifié (`ValidateurReponseIa`) ; une catégorie inventée est refusée.
 - **Gestion des erreurs d'appel** : clé absente, délai dépassé, quota atteint, panne du service (`GeminiClient`, `IaException`). Sans IA, la catégorisation bascule sur des règles de secours.
 

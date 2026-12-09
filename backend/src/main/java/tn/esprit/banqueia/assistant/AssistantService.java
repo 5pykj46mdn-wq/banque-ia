@@ -125,8 +125,11 @@ public class AssistantService {
                 .map(d -> d.libelle() + " " + d.montant().toPlainString() + " TND")
                 .collect(Collectors.joining(", "))).append('\n');
         var p = bilan.moisPrecedent();
-        sb.append("Mois precedent (").append(p.mois()).append(") : depenses ")
-                .append(p.depenses().toPlainString()).append(" TND\n");
+        sb.append("Mois precedent (").append(p.mois()).append(") : revenus ").append(p.revenus().toPlainString())
+                .append(" TND, depenses ").append(p.depenses().toPlainString()).append(" TND\n");
+        sb.append("Depenses du mois precedent par categorie : ").append(p.parCategorie().stream()
+                .map(d -> d.libelle() + " " + d.montant().toPlainString() + " TND")
+                .collect(Collectors.joining(", "))).append('\n');
 
         sb.append("5 dernieres operations :\n");
         for (Transaction t : transactions.findTop5ByCompteProprietaireIdOrderByDateOperationDescIdDesc(utilisateurId)) {

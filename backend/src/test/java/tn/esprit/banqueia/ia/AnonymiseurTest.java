@@ -31,6 +31,23 @@ class AnonymiseurTest {
     }
 
     @Test
+    void masqueLesCodesPinEtMotsDePasse() {
+        assertThat(anonymiseur.anonymiser("mon code PIN est 1234 merci")).isEqualTo("mon code PIN est [SECRET] merci");
+        assertThat(anonymiseur.anonymiser("PIN 0000")).isEqualTo("PIN [SECRET]");
+        assertThat(anonymiseur.anonymiser("Mot de passe : Azerty2026!")).isEqualTo("Mot de passe : [SECRET]");
+        assertThat(anonymiseur.anonymiser("mdp=secret123, je l'ai oublie")).isEqualTo("mdp=[SECRET], je l'ai oublie");
+        assertThat(anonymiseur.anonymiser("le CVV est 123")).isEqualTo("le CVV est [SECRET]");
+        assertThat(anonymiseur.anonymiser("code de vérification 482913")).isEqualTo("code de vérification [SECRET]");
+    }
+
+    @Test
+    void neMasquePasUneQuestionSurLeMotDePasse() {
+        assertThat(anonymiseur.anonymiser("J'ai oublie mon mot de passe, que faire ?"))
+                .isEqualTo("J'ai oublie mon mot de passe, que faire ?");
+        assertThat(anonymiseur.anonymiser("Comment changer mon code PIN ?")).isEqualTo("Comment changer mon code PIN ?");
+    }
+
+    @Test
     void neMasquePasLesMontantsNiLesLibellesOrdinaires() {
         assertThat(anonymiseur.anonymiser("Solde 12345.500 TND")).isEqualTo("Solde 12345.500 TND");
         assertThat(anonymiseur.anonymiser("Depenses 12 345,250 DT")).isEqualTo("Depenses 12 345,250 DT");
