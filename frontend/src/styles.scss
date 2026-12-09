@@ -1,0 +1,109 @@
+/* ------------------------------------------------------------------
+   Banque IA - styles globaux (palette sobre, bleu marine + accent vert)
+   ------------------------------------------------------------------ */
+:root {
+  --marine: #14284b;
+  --marine-clair: #1f3a68;
+  --accent: #0f9d76;
+  --accent-clair: #e3f5ef;
+  --ia: #6b4fd8;
+  --ia-clair: #efebfd;
+  --danger: #c43d3d;
+  --danger-clair: #fcebeb;
+  --alerte: #b7791f;
+  --alerte-clair: #fdf4e3;
+  --texte: #1d2433;
+  --texte-doux: #5d6678;
+  --bord: #e2e6ee;
+  --fond: #f4f6fa;
+  --carte: #ffffff;
+  --rayon: 12px;
+  --ombre: 0 1px 2px rgba(20, 40, 75, 0.06), 0 4px 16px rgba(20, 40, 75, 0.06);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.5; }
+h1, h2, h3 { margin: 0 0 0.5rem; line-height: 1.25; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
+p { margin: 0 0 0.75rem; }
+a { color: var(--marine-clair); }
+
+.page-entete {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+  p { color: var(--texte-doux); margin: 0; }
+}
+
+.carte {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon);
+  box-shadow: var(--ombre); padding: 1.25rem;
+}
+
+.grille { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grille-2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.pile { display: flex; flex-direction: column; gap: 1rem; }
+.ligne { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.espace { flex: 1; }
+.doux { color: var(--texte-doux); }
+.petit { font-size: 0.85rem; }
+.montant { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.credit { color: var(--accent); }
+.debit { color: var(--texte); }
+
+/* Boutons */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid transparent; border-radius: 8px;
+  padding: 0.55rem 1rem; font: inherit; font-weight: 600; cursor: pointer; background: var(--marine); color: #fff;
+  transition: background 0.15s, opacity 0.15s; text-decoration: none;
+  &:hover { background: var(--marine-clair); }
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+}
+.btn-ia { background: var(--ia); &:hover { background: #5a3fc4; } }
+.btn-secondaire { background: #fff; color: var(--marine); border-color: var(--bord); &:hover { background: var(--fond); } }
+.btn-lien { background: none; color: var(--marine-clair); padding: 0.25rem 0.5rem; &:hover { background: var(--fond); } }
+
+/* Formulaires */
+label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--texte-doux); }
+input, select, textarea {
+  width: 100%; font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--bord); border-radius: 8px;
+  background: #fff; color: var(--texte);
+  &:focus { outline: 2px solid rgba(31, 58, 104, 0.25); border-color: var(--marine-clair); }
+}
+.champ { margin-bottom: 0.9rem; }
+
+/* Pastilles */
+.pastille {
+  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.6rem; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600; background: var(--fond); color: var(--texte-doux); white-space: nowrap;
+}
+.pastille-ia { background: var(--ia-clair); color: var(--ia); }
+.pastille-regles { background: #eef1f6; color: var(--texte-doux); }
+.pastille-manuelle { background: var(--accent-clair); color: var(--accent); }
+
+/* Messages */
+.message { border-radius: 8px; padding: 0.7rem 0.9rem; margin-bottom: 1rem; font-size: 0.92rem; }
+.message-info { background: var(--ia-clair); color: #3d2a91; }
+.message-erreur { background: var(--danger-clair); color: var(--danger); }
+.message-alerte { background: var(--alerte-clair); color: #7a4f0f; }
+.message-succes { background: var(--accent-clair); color: #0a6b50; }
+
+/* Tableaux */
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--texte-doux); padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--bord);
+}
+td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--bord); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+.cellule-droite { text-align: right; }
+
+.chargement { color: var(--texte-doux); padding: 1rem 0; }
+
+@media (max-width: 720px) {
+  .masquer-mobile { display: none; }
+}

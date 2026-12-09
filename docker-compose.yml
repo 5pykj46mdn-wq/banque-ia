@@ -1,0 +1,37 @@
+# Lancement complet : docker compose up --build   puis ouvrir http://localhost:4200
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: banque_ia
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - donnees-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/banque_ia
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      JWT_SECRET: ${JWT_SECRET:-changez-moi-cette-cle-secrete-de-developpement-32+}
+      CORS_ORIGINS: http://localhost:4200
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  donnees-db:

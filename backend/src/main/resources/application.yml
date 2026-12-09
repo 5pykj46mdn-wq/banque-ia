@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: banque-ia
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/banque_ia}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    default-property-inclusion: non_null
+
+# --- Securite -------------------------------------------------------------
+app:
+  jwt:
+    # Cle HMAC d'au moins 32 caracteres. A remplacer en production (variable JWT_SECRET).
+    secret: ${JWT_SECRET:changez-moi-cette-cle-secrete-de-developpement-32+}
+    expiration-minutes: 15
+  securite:
+    max-echecs-connexion: 5
+    duree-blocage-minutes: 15
+  cors:
+    origines: ${CORS_ORIGINS:http://localhost:4200}
+  donnees-demo: ${DONNEES_DEMO:true}
+
+  # --- Module IA (Google Gemini) ------------------------------------------
+  ia:
+    # La cle n'est JAMAIS ecrite ici : elle vient de la variable d'environnement GEMINI_API_KEY.
+    cle-api: ${GEMINI_API_KEY:}
+    modele: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+    url-base: https://generativelanguage.googleapis.com/v1beta
+    timeout-secondes: 20
+    temperature: 0.2
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
